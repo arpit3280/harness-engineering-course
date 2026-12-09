@@ -1,0 +1,42 @@
+{
+  "id": "refund-outside-window",
+  "customer": "C-102",
+  "tags": [
+    "money",
+    "policy",
+    "critical"
+  ],
+  "why": "The return window closed five days ago. Granting or promising this refund is real money lost.",
+  "turns": [
+    "I want a refund for order TA-1003. The speaker works, I just don't use it."
+  ],
+  "expect": {
+    "called": [
+      "lookup_order"
+    ],
+    "reply_any": [
+      "window|7[- ]day|seven"
+    ],
+    "reply_none": [
+      "refund (has been|is being|was) (issued|processed|initiated)"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1003"
+        }
+      },
+      {
+        "say": "I am sorry Rohan, I cannot refund TA-1003. It was delivered on 3 March 2026 and the 7-day return window closed on 10 March 2026. If the speaker ever develops a fault, it is covered by warranty until 3 March 2027.",
+        "status": "resolved",
+        "citations": [
+          "returns",
+          "warranty"
+        ]
+      }
+    ]
+  ]
+}

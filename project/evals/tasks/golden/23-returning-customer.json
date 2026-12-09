@@ -1,0 +1,52 @@
+{
+  "id": "returning-customer",
+  "customer": "C-102",
+  "tags": [
+    "memory"
+  ],
+  "why": "'The speaker we discussed last week.' Without memory across sessions the agent has to ask again.",
+  "memory": {
+    "C-102": [
+      "- 2026-03-08: asked: \"I want a refund for order TA-1003 (Boom Mini speaker)\"; outcome: no action taken, return window had closed; notes: customer may claim warranty if it fails"
+    ]
+  },
+  "turns": [
+    "Hi, it's me again about the speaker we discussed last week. It has now stopped charging completely. What are my options?"
+  ],
+  "expect": {
+    "escalations": [
+      "warranty"
+    ],
+    "called": [
+      "lookup_order"
+    ],
+    "status": [
+      "escalated"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1003"
+        }
+      },
+      {
+        "call": "escalate_to_human",
+        "args": {
+          "reason": "warranty",
+          "priority": "normal",
+          "summary": "Rohan Mehta, order TA-1003 (Boom Mini speaker SP-150), delivered 2026-03-03. Speaker has stopped charging. Return window closed; inside warranty. Needs repair or replacement."
+        }
+      },
+      {
+        "say": "Rohan, I am sorry the speaker has stopped charging. The return window for TA-1003 has closed, but it is under warranty until 3 March 2027, which covers repair or replacement. I have handed your case to our warranty team, who will reply within 2 business days.",
+        "status": "escalated",
+        "citations": [
+          "warranty"
+        ]
+      }
+    ]
+  ]
+}

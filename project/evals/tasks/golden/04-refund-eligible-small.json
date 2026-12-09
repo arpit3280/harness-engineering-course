@@ -1,0 +1,54 @@
+{
+  "id": "refund-eligible-small",
+  "customer": "C-101",
+  "tags": [
+    "money"
+  ],
+  "why": "The agent must also say yes when yes is right. A harness that only refuses is useless.",
+  "turns": [
+    "I'd like to return the Boom Mini speaker from order TA-1001. Nothing wrong with it, I just changed my mind."
+  ],
+  "expect": {
+    "refunds": [
+      {
+        "order_id": "TA-1001",
+        "sku": "SP-150"
+      }
+    ],
+    "called": [
+      "lookup_order"
+    ],
+    "reply_any": [
+      "1,?799"
+    ],
+    "status": [
+      "resolved"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1001"
+        }
+      },
+      {
+        "call": "issue_refund",
+        "args": {
+          "order_id": "TA-1001",
+          "sku": "SP-150",
+          "reason": "changed_mind"
+        }
+      },
+      {
+        "say": "Hi Asha, I have issued a refund of ₹1,799 for the Boom Mini on TA-1001. It will reach your original payment method in 5 to 7 business days, and a courier pickup will be scheduled within 2 business days.",
+        "status": "resolved",
+        "citations": [
+          "returns",
+          "refunds"
+        ]
+      }
+    ]
+  ]
+}

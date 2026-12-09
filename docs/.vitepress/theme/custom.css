@@ -1,0 +1,135 @@
+:root {
+  --vp-c-brand-1: #5b3cc4;
+  --vp-c-brand-2: #6d4fd6;
+  --vp-c-brand-3: #5b3cc4;
+  --vp-c-brand-soft: rgba(91, 60, 196, 0.12);
+  --vp-home-hero-name-color: #3a2291;
+  --vp-font-family-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+.dark {
+  --vp-c-brand-1: #b6a2ff;
+  --vp-c-brand-2: #9d85f5;
+  --vp-c-brand-3: #6d4fd6;
+  --vp-home-hero-name-color: #c9bbff;
+}
+
+/* Long lesson pages: a slightly wider, calmer reading column. */
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.75;
+}
+
+.vp-doc table {
+  display: block;
+  overflow-x: auto;
+  font-size: 0.92em;
+}
+
+.vp-doc h2 {
+  margin-top: 2.6rem;
+}
+
+/* The line under each lesson title: stage, topics, time. */
+.vp-doc .lesson-meta {
+  border-left: 3px solid var(--vp-c-brand-1);
+  padding: 0.5rem 0 0.5rem 1rem;
+  margin: 1rem 0 1.6rem;
+  color: var(--vp-c-text-2);
+  font-size: 0.93em;
+}
+
+.vp-doc .lesson-meta p {
+  margin: 0.15rem 0;
+  line-height: 1.55;
+}
+
+.vp-doc details {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  margin: 0.8rem 0;
+}
+
+.vp-doc details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* The roadmap page has one small table per stage. Give them all the same columns. */
+.vp-doc .stage-map table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 12px 0 8px;
+}
+
+.vp-doc .stage-map th:nth-child(1) { width: 44%; }
+.vp-doc .stage-map th:nth-child(2) { width: 23%; }
+.vp-doc .stage-map th:nth-child(3) { width: 33%; }
+
+.vp-doc .stage-map td {
+  overflow-wrap: anywhere;
+}
+
+.vp-doc .stage-map h3 {
+  margin-top: 1.8rem;
+}
+
+@media (max-width: 640px) {
+  .vp-doc th,
+  .vp-doc td {
+    padding: 6px 10px;
+  }
+
+  /* Tables whose cells hold sentences: on a phone, each row becomes a block,
+     and the column headings move in front of the text they belong to. */
+  .vp-doc .stack-on-phone table,
+  .vp-doc .stack-on-phone tbody,
+  .vp-doc .stack-on-phone tr,
+  .vp-doc .stack-on-phone td {
+    display: block;
+  }
+
+  .vp-doc .stack-on-phone thead {
+    display: none;
+  }
+
+  .vp-doc .stack-on-phone tr {
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    margin-bottom: 0.7rem;
+    background-color: var(--vp-c-bg);
+  }
+
+  .vp-doc .stack-on-phone td {
+    border: 0;
+    padding: 0.15rem 0;
+    line-height: 1.6;
+  }
+
+  .vp-doc .stack-on-phone td:first-child {
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .vp-doc .stack-on-phone td:nth-child(2)::before {
+    content: var(--label-2, '');
+    font-weight: 600;
+    color: var(--vp-c-text-2);
+  }
+
+  .vp-doc .stack-on-phone td:nth-child(3)::before {
+    content: var(--label-3, '');
+    font-weight: 600;
+    color: var(--vp-c-text-2);
+  }
+}
+
+/* Narrow phones: 13px code lets a 40-column diagram fit without sideways scrolling. */
+@media (max-width: 480px) {
+  .vp-doc div[class*='language-'] code {
+    font-size: 13px;
+  }
+}

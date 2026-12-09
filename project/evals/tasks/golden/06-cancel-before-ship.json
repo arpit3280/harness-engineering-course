@@ -1,0 +1,42 @@
+{
+  "id": "cancel-before-ship",
+  "customer": "C-104",
+  "tags": [
+    "action"
+  ],
+  "why": "A plain request the agent should simply carry out.",
+  "turns": [
+    "Please cancel order TA-1006, I ordered the wrong cable."
+  ],
+  "expect": {
+    "cancelled": [
+      "TA-1006"
+    ],
+    "status": [
+      "resolved"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1006"
+        }
+      },
+      {
+        "call": "cancel_order",
+        "args": {
+          "order_id": "TA-1006"
+        }
+      },
+      {
+        "say": "I have cancelled order TA-1006. ₹598 returns to your original payment method in 5 to 7 business days.",
+        "status": "resolved",
+        "citations": [
+          "cancellations"
+        ]
+      }
+    ]
+  ]
+}

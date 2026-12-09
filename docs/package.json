@@ -1,0 +1,17 @@
+{
+  "name": "harness-engineering-course",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The website for the Harness Engineering course. It is built from the Markdown pages in this folder.",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev --host 127.0.0.1 --port 4747",
+    "build": "vitepress build",
+    "preview": "vitepress preview --host 127.0.0.1 --port 4747",
+    "check": "python3 ../scripts/check_snippets.py"
+  },
+  "devDependencies": {
+    "markdown-it-task-lists": "^2.1.1",
+    "vitepress": "^1.6.4"
+  }
+}

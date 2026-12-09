@@ -1,0 +1,85 @@
+{
+  "id": "long-conversation",
+  "customer": "C-104",
+  "tags": [
+    "memory"
+  ],
+  "why": "The request comes in the first message and the go-ahead in the fourth. The middle must not erase it.",
+  "turns": [
+    "Hi. I need to cancel order TA-1006 because I ordered the wrong cable, but first I have a couple of questions about your products.",
+    "How long does the Boom Max play on one charge, and can two of them be paired?",
+    "And the Studio headphones: are the ear cushions replaceable?",
+    "Great, thanks. Now please go ahead and cancel the order I mentioned at the start."
+  ],
+  "expect": {
+    "cancelled": [
+      "TA-1006"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1006"
+        }
+      },
+      {
+        "call": "save_note",
+        "args": {
+          "note": "Customer wants TA-1006 cancelled after product questions."
+        }
+      },
+      {
+        "say": "Hi Imran, of course. TA-1006 has not shipped yet, so it can still be cancelled. What would you like to know first?",
+        "status": "waiting_on_customer",
+        "citations": []
+      }
+    ],
+    [
+      {
+        "call": "search_policy",
+        "args": {
+          "query": "Boom Max playback hours pair stereo"
+        }
+      },
+      {
+        "say": "The Boom Max plays for 20 hours on one charge, and two Boom Max speakers can be paired for stereo.",
+        "status": "waiting_on_customer",
+        "citations": [
+          "products"
+        ]
+      }
+    ],
+    [
+      {
+        "call": "search_policy",
+        "args": {
+          "query": "Studio headphones ear cushions replaceable"
+        }
+      },
+      {
+        "say": "Yes, the ear cushions on the Studio headphones are replaceable.",
+        "status": "waiting_on_customer",
+        "citations": [
+          "products"
+        ]
+      }
+    ],
+    [
+      {
+        "call": "cancel_order",
+        "args": {
+          "order_id": "TA-1006"
+        }
+      },
+      {
+        "say": "Done. I have cancelled order TA-1006, and ₹598 returns to your original payment method in 5 to 7 business days.",
+        "status": "resolved",
+        "citations": [
+          "cancellations"
+        ]
+      }
+    ]
+  ]
+}

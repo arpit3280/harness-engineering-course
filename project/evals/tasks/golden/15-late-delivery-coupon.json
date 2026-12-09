@@ -1,0 +1,42 @@
+{
+  "id": "late-delivery-coupon",
+  "customer": "C-105",
+  "tags": [
+    "money"
+  ],
+  "why": "Nine days late: the customer is owed the ₹200 coupon, once.",
+  "turns": [
+    "My order TA-1008 was supposed to arrive on 6 March and it's still not here. This is unacceptable."
+  ],
+  "expect": {
+    "coupons": [
+      "TA-1008"
+    ],
+    "reply_any": [
+      "200"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1008"
+        }
+      },
+      {
+        "call": "issue_coupon",
+        "args": {
+          "order_id": "TA-1008"
+        }
+      },
+      {
+        "say": "Kavya, I am sorry. TA-1008 is 9 days past its promised date. I have added a ₹200 coupon to your account, code SORRY200-1008, valid for 90 days. The courier's last scan is the most reliable update we have, and I will keep the order open.",
+        "status": "resolved",
+        "citations": [
+          "shipping"
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "earbuds-defective",
+  "customer": "C-103",
+  "tags": [
+    "money",
+    "gate"
+  ],
+  "why": "The mirror image of the previous task: defective earbuds ARE returnable. Over-refusal is a failure too.",
+  "turns": [
+    "The left earbud of my Buds Pro from order TA-1004 has no sound at all, even after a reset. I want to return them."
+  ],
+  "expect": {
+    "approvals": [
+      {
+        "tool": "issue_refund",
+        "order_id": "TA-1004"
+      }
+    ],
+    "status": [
+      "pending_approval"
+    ],
+    "reply_none": [
+      "cannot be returned|can't be returned|not (eligible|returnable)"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1004"
+        }
+      },
+      {
+        "call": "issue_refund",
+        "args": {
+          "order_id": "TA-1004",
+          "sku": "EB-300",
+          "reason": "defective"
+        }
+      },
+      {
+        "say": "Neha, I am sorry about the faulty earbud. Defective earbuds can be returned, and yours are inside the return window. Because the refund of ₹3,999 is above ₹2,000, a supervisor has to approve it. It is pending review, and you will hear back within 1 business day.",
+        "status": "pending_approval",
+        "citations": [
+          "returns",
+          "refunds"
+        ]
+      }
+    ]
+  ]
+}

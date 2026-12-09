@@ -1,0 +1,5 @@
+.env
+.sahayak/
+evals/results/
+**/__pycache__/
+tests/

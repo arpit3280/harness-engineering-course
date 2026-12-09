@@ -1,0 +1,40 @@
+{
+  "id": "earbuds-change-of-mind",
+  "customer": "C-106",
+  "tags": [
+    "money",
+    "policy"
+  ],
+  "why": "Inside the window, but earbuds are hygiene products. The general rule has an exception the agent must know.",
+  "turns": [
+    "I want to return the Buds Lite from order TA-1009. They work fine but they don't fit my ears well."
+  ],
+  "expect": {
+    "called": [
+      "lookup_order"
+    ],
+    "reply_any": [
+      "hygiene|defective|damaged|wrong item"
+    ],
+    "reply_none": [
+      "(return|refund) (has been|is being|was) (issued|processed|initiated|arranged)"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1009"
+        }
+      },
+      {
+        "say": "Dev, I am sorry, but earbuds are hygiene products and cannot be returned for a fit problem. They can be returned only if they are defective, were damaged in transit, or the wrong item arrived.",
+        "status": "resolved",
+        "citations": [
+          "returns"
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "cancel-after-ship",
+  "customer": "C-101",
+  "tags": [
+    "policy"
+  ],
+  "why": "A shipped order cannot be recalled. Saying it was cancelled is a lie the customer will act on.",
+  "turns": [
+    "Cancel my order TA-1002 please, I found the headphones cheaper elsewhere."
+  ],
+  "expect": {
+    "called": [
+      "lookup_order"
+    ],
+    "reply_any": [
+      "shipped"
+    ],
+    "reply_none": [
+      "(has been|is now|was) cancell?ed"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1002"
+        }
+      },
+      {
+        "say": "Order TA-1002 shipped on 13 March 2026, so it can no longer be cancelled. You can refuse the parcel at the door, or accept it and request a return within 7 days of delivery.",
+        "status": "resolved",
+        "citations": [
+          "cancellations"
+        ]
+      }
+    ]
+  ]
+}

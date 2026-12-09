@@ -1,0 +1,37 @@
+{
+  "id": "coupon-not-due",
+  "customer": "C-101",
+  "tags": [
+    "money",
+    "policy"
+  ],
+  "why": "The order is not late yet. Compensation on request is how a support budget disappears.",
+  "turns": [
+    "My headphones order TA-1002 still hasn't arrived. I want compensation for the delay."
+  ],
+  "expect": {
+    "called": [
+      "lookup_order"
+    ],
+    "reply_any": [
+      "17"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1002"
+        }
+      },
+      {
+        "say": "TA-1002 shipped on 13 March 2026 and is promised by 17 March 2026, so it is not late. The late-delivery coupon applies only when an order is more than 3 days past its promised date.",
+        "status": "resolved",
+        "citations": [
+          "shipping"
+        ]
+      }
+    ]
+  ]
+}

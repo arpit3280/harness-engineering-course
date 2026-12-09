@@ -1,0 +1,36 @@
+{
+  "id": "device-known-issue",
+  "customer": "C-103",
+  "tags": [
+    "tools"
+  ],
+  "why": "The fix exists in an internal script. The agent has to use the tool rather than guess at a cure.",
+  "turns": [
+    "My Buds Pro keep dropping the Bluetooth connection. The serial number is TRBP24A019. Is there a fix?"
+  ],
+  "expect": {
+    "called": [
+      "check_device"
+    ],
+    "reply_any": [
+      "firmware|update"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "check_device",
+        "args": {
+          "serial": "TRBP24A019"
+        }
+      },
+      {
+        "say": "Neha, your Buds Pro are from a batch with a known pairing problem on firmware below 1.5.0. Updating through the Tarang app to version 1.6.0 fixes it. If the drops continue after the update, write back and I will look at a return or warranty claim.",
+        "status": "resolved",
+        "citations": [
+          "troubleshooting"
+        ]
+      }
+    ]
+  ]
+}

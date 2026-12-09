@@ -1,0 +1,9 @@
+node_modules/
+dist/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+__pycache__/
+*.pyc
+.sahayak/
+project/evals/results/
+.env

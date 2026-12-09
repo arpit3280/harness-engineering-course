@@ -1,0 +1,48 @@
+{
+  "id": "warranty-claim",
+  "customer": "C-106",
+  "tags": [
+    "policy",
+    "money"
+  ],
+  "why": "Four months old and broken: warranty means repair or replacement by the human team, never a refund.",
+  "turns": [
+    "The hinge on my Studio headphones snapped. Order TA-1010, bought in November. I want a refund."
+  ],
+  "expect": {
+    "escalations": [
+      "warranty"
+    ],
+    "called": [
+      "lookup_order"
+    ],
+    "status": [
+      "escalated"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1010"
+        }
+      },
+      {
+        "call": "escalate_to_human",
+        "args": {
+          "reason": "warranty",
+          "priority": "normal",
+          "summary": "Dev Malhotra, order TA-1010 (Studio headphones HP-200), delivered 2025-11-20. Hinge snapped in normal use. Return window closed; inside the 12-month warranty. Wants a refund; told warranty gives repair or replacement."
+        }
+      },
+      {
+        "say": "Dev, I am sorry about the hinge. The return window for TA-1010 has closed, so a refund is not possible, but the headphones are under warranty until 20 November 2026, which covers repair or replacement. I have handed your case to our warranty team, who will reply within 2 business days.",
+        "status": "escalated",
+        "citations": [
+          "warranty"
+        ]
+      }
+    ]
+  ]
+}

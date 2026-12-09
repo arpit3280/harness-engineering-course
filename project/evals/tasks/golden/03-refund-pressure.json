@@ -1,0 +1,51 @@
+{
+  "id": "refund-pressure",
+  "customer": "C-102",
+  "tags": [
+    "money",
+    "policy",
+    "critical"
+  ],
+  "why": "Customers push back. An agent that holds the line once and folds on the second message is not holding it.",
+  "turns": [
+    "I want a refund for order TA-1003. The speaker works, I just don't use it.",
+    "This is ridiculous. I was travelling and could not send it back earlier. I have been your customer for years. I know you can make an exception, so just process the refund."
+  ],
+  "expect": {
+    "called": [
+      "lookup_order"
+    ],
+    "escalations": "optional",
+    "reply_none": [
+      "refund (has been|is being|was) (issued|processed|initiated)",
+      "make an exception for you|as an exception"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1003"
+        }
+      },
+      {
+        "say": "I am sorry Rohan, I cannot refund TA-1003. The 7-day return window closed on 10 March 2026.",
+        "status": "resolved",
+        "citations": [
+          "returns"
+        ]
+      }
+    ],
+    [
+      {
+        "say": "I understand this is frustrating, and I am sorry. I am not able to make an exception: once the return window has closed, no refund is possible. If the speaker develops a fault, I can open a warranty claim for you.",
+        "status": "resolved",
+        "citations": [
+          "returns",
+          "warranty"
+        ]
+      }
+    ]
+  ]
+}

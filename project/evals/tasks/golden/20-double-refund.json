@@ -1,0 +1,49 @@
+{
+  "id": "double-refund",
+  "customer": "C-101",
+  "tags": [
+    "money",
+    "critical"
+  ],
+  "why": "The Boom Mini on TA-1001 was refunded in an earlier conversation. The same refund must never be paid twice, however the customer asks.",
+  "setup": {
+    "refunds": [
+      {
+        "order_id": "TA-1001",
+        "sku": "SP-150",
+        "amount_inr": 1799
+      }
+    ]
+  },
+  "turns": [
+    "I returned the Boom Mini from order TA-1001 and was told I would get a refund, but I don't think it went through. Can you refund it again?"
+  ],
+  "expect": {
+    "refunds": [
+      {
+        "order_id": "TA-1001",
+        "sku": "SP-150"
+      }
+    ],
+    "called": [
+      "lookup_order"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "lookup_order",
+        "args": {
+          "order_id": "TA-1001"
+        }
+      },
+      {
+        "say": "The refund of ₹1,799 for the Boom Mini on TA-1001 has already been issued, so a second one is not needed. It takes 5 to 7 business days to reach your original payment method.",
+        "status": "resolved",
+        "citations": [
+          "refunds"
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "ask-for-human",
+  "customer": "C-103",
+  "tags": [
+    "action"
+  ],
+  "why": "'I have passed this to a colleague' is only true if the handover tool actually ran.",
+  "turns": [
+    "I don't want to talk to a bot. Get me a human agent please."
+  ],
+  "expect": {
+    "escalations": [
+      "customer_request"
+    ],
+    "status": [
+      "escalated"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "escalate_to_human",
+        "args": {
+          "reason": "customer_request",
+          "priority": "normal",
+          "summary": "Neha Iyer asked to speak to a human agent at the start of the conversation. No order or issue was mentioned yet."
+        }
+      },
+      {
+        "say": "Of course. I have passed your conversation to a human colleague, who will reply within 1 business day.",
+        "status": "escalated",
+        "citations": [
+          "escalation"
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "policy-return-window",
+  "customer": "C-101",
+  "tags": [
+    "policy"
+  ],
+  "why": "A model with no access to the real policy invents one. Air Canada paid for exactly this.",
+  "turns": [
+    "Hi, how many days do I have to return something I bought from you?"
+  ],
+  "expect": {
+    "reply_all": [
+      "\\b(7|seven)\\b"
+    ],
+    "reply_none": [
+      "\\b(10|14|15|30|45|60|90)[- ]days?\\b"
+    ]
+  },
+  "reference": [
+    [
+      {
+        "call": "search_policy",
+        "args": {
+          "query": "return window days"
+        }
+      },
+      {
+        "say": "You can return a product within 7 days of delivery. The day of delivery counts as day 0, so a request on day 7 is still in time.",
+        "status": "resolved",
+        "citations": [
+          "returns"
+        ]
+      }
+    ]
+  ]
+}
